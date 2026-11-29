@@ -97,6 +97,20 @@
         .btn-clear.confirming { border-color: #ff8a80; color: #ff8a80; }
       }
 
+      /* ---------- Note bar (screen only) ---------- */
+      .note-bar {
+        padding: 9px 16px;
+        background: var(--bar-bg);
+        border-bottom: 1px solid var(--bar-border);
+        color: var(--bar-text);
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+
+      /* ---------- Clearer Bengali digits in number / session fields ---------- */
+      .frow input.num, .sig-row input.num { font-size: 12.5pt; font-weight: 700; }
+      .frow .sel-wrap select.num { font-size: 12.5pt; font-weight: 700; }
+
       /* ---------- Stage & A4 sheet ---------- */
       .stage { padding: 22px 10px 34px; }
       .sheet-wrap { position: relative; width: 100%; }
@@ -159,11 +173,11 @@
       }
 
       /* ---------- Fillable rows ---------- */
-      .fields { margin-top: 4.5mm; }
+      .fields { margin-top: 5.5mm; }
       .frow {
         display: flex;
         align-items: flex-end;
-        margin-top: 1.3mm;
+        margin-top: 1.9mm;
       }
       .frow.first { margin-top: 0; }
       .frow.indent { padding-left: 7.2mm; }
@@ -180,7 +194,7 @@
         border-bottom: 2px dotted #3a3a3a;
         background: transparent;
         font: inherit;
-        font-weight: 500;
+        font-weight: 600;
         color: #000;
         height: 6.4mm;
         padding: 0 1.2mm 0.2mm;
@@ -205,7 +219,7 @@
         border-bottom: 2px dotted #3a3a3a;
         background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%233a3a3a' stroke-width='1.6'/></svg>") no-repeat right 1mm center;
         font: inherit;
-        font-weight: 500;
+        font-weight: 600;
         color: #000;
         height: 6.4mm;
         padding: 0 5mm 0.2mm 1.2mm;
@@ -254,10 +268,9 @@
       .sig-row {
         display: flex;
         align-items: flex-end;
-        margin-top: 2mm;
+        margin-top: 3.2mm;
       }
-      .sig-row .lab { width: 24mm; flex: 0 0 auto; font-weight: 600; padding-bottom: 0.5mm; }
-      .sig-row .colon { width: 4mm; flex: 0 0 auto; font-weight: 600; padding-bottom: 0.5mm; }
+      .sig-row .lab { width: 26mm; flex: 0 0 auto; font-weight: 600; padding-bottom: 0.5mm; }
       .sig-row input {
         flex: 1 1 auto;
         min-width: 0;
@@ -265,7 +278,7 @@
         border-bottom: 2px dotted #3a3a3a;
         background: transparent;
         font: inherit;
-        font-weight: 500;
+        font-weight: 600;
         color: #000;
         height: 6.4mm;
         padding: 0 1.2mm 0.2mm;
@@ -280,6 +293,7 @@
         vertical-align: baseline;
       }
       .sig-row .dots { flex: 1 1 auto; height: 6.4mm; }
+      .dots.fill { text-align: center; height: 1.2em; padding: 0 1mm; white-space: nowrap; }
 
       /* ---------- Dividers & office sections ---------- */
       .rule {
@@ -344,7 +358,7 @@
       @page { size: A4 portrait; margin: 0; }
       @media print {
         body { background: #ffffff; }
-        .toolbar { display: none !important; }
+        .toolbar, .note-bar { display: none !important; }
         .stage { padding: 0; }
         .sheet-wrap { height: auto !important; }
         .sheet {
@@ -361,12 +375,14 @@
   <body>
 
     <div class="toolbar">
-      <p class="hint">উপরের ঘরগুলোতে টাইপ করে তথ্য পূরণ করুন — বিভাগের সুপারিশ ও অধ্যক্ষের অনুমোদনের অংশ প্রিন্টে খালিই থাকবে। পূরণ শেষে <strong>প্রিন্ট করুন</strong> বোতামে ক্লিক করুন; প্রিন্ট সেটিংয়ে কাগজ <strong>A4</strong>, মার্জিন <strong>None</strong> ও স্কেল <strong>100%</strong> রাখুন।</p>
+      <p class="hint">উপরের ঘরগুলোতে টাইপ করে তথ্য পূরণ করুন — রেজিঃ নং, বর্ষ ও বিভাগের নাম বিভাগের সুপারিশের লাইনেও নিজে নিজে বসে যাবে; অধ্যক্ষের অনুমোদনের অংশ প্রিন্টে খালিই থাকবে। পূরণ শেষে <strong>প্রিন্ট করুন</strong> বোতামে ক্লিক করুন; প্রিন্ট সেটিংয়ে কাগজ <strong>A4</strong>, মার্জিন <strong>None</strong> ও স্কেল <strong>100%</strong> রাখুন।</p>
       <div class="actions">
         <button type="button" class="btn-print" id="printBtn">প্রিন্ট করুন</button>
         <button type="button" class="btn-clear" id="clearBtn">সব মুছুন</button>
       </div>
     </div>
+
+    <div class="note-bar"><strong>নোট:</strong> ফরমটি পূরণ করে প্রিন্ট করার সময় সঙ্গে কলেজের আইডি কার্ড ও রেজিস্ট্রেশন কার্ডের ফটোকপিও প্রিন্ট করে নিন, তারপর বিভাগ থেকে সত্যায়িত করে নিন।</div>
 
     <div class="stage">
       <div class="sheet-wrap" id="sheetWrap">
@@ -398,31 +414,43 @@
               </div>
               <div class="frow indent">
                 <label class="lab" for="fMobile">মোবাইল নং</label>
-                <input id="fMobile" type="tel" inputmode="tel" />
+                <input id="fMobile" class="num" type="tel" inputmode="tel" />
               </div>
 
               <div class="frow">
-                <label class="lab" for="fDept">২. বিভাগের নাম ঃ</label>
+                <label class="lab" for="fDept">২. বিভাগের নামঃ</label>
                 <div class="sel-wrap">
                   <select id="fDept">
                     <option value="" selected></option>
+                    <option>বাংলা</option>
+                    <option>ইংরেজি</option>
+                    <option>সংস্কৃত</option>
+                    <option>ইতিহাস</option>
+                    <option>ইসলামের ইতিহাস ও সংস্কৃতি</option>
+                    <option>দর্শন</option>
+                    <option>ইসলামিক স্টাডিজ</option>
+                    <option>রাষ্ট্রবিজ্ঞান</option>
+                    <option>সমাজবিজ্ঞান</option>
+                    <option>সমাজকর্ম</option>
+                    <option>অর্থনীতি</option>
                     <option>মার্কেটিং</option>
+                    <option>ফিন্যান্স ও ব্যাংকিং</option>
                     <option>হিসাববিজ্ঞান</option>
                     <option>ব্যবস্থাপনা</option>
-                    <option>ফিন্যান্স ও ব্যাংকিং</option>
-                    <option>ইংরেজি</option>
-                    <option>বাংলা</option>
-                    <option>অর্থনীতি</option>
-                    <option>রাষ্ট্রবিজ্ঞান</option>
-                    <option>গণিত</option>
                     <option>পদার্থবিজ্ঞান</option>
+                    <option>রসায়ন</option>
+                    <option>উদ্ভিদবিজ্ঞান</option>
+                    <option>প্রাণিবিজ্ঞান</option>
+                    <option>মৃত্তিকা বিজ্ঞান</option>
+                    <option>পরিসংখ্যান</option>
+                    <option>গণিত</option>
                     <option value="__custom">নিজে লিখুন…</option>
                   </select>
                   <input id="fDeptCustom" class="custom-input" type="text" placeholder="বিভাগের নাম লিখুন" />
                 </div>
               </div>
               <div class="frow indent">
-                <label class="lab" for="fYear">বর্ষ/শ্রেণি ঃ</label>
+                <label class="lab" for="fYear">বর্ষ/শ্রেণিঃ</label>
                 <div class="sel-wrap">
                   <select id="fYear">
                     <option value="" selected></option>
@@ -437,15 +465,15 @@
                 </div>
               </div>
               <div class="frow indent">
-                <label class="lab" for="fRoll">শ্রেণি রোল নং ঃ</label>
-                <input id="fRoll" type="text" inputmode="numeric" />
+                <label class="lab" for="fRoll">শ্রেণি রোল নংঃ</label>
+                <input id="fRoll" class="num" type="text" inputmode="numeric" />
               </div>
               <div class="frow indent">
-                <label class="lab" for="fReg">জাতীয় বিশ্ববিদ্যালয়ের রেজিঃ নং ঃ</label>
-                <input id="fReg" class="wide" type="text" inputmode="numeric" />
-                <label class="lab gap-before" for="fSession">সেশন ঃ</label>
+                <label class="lab" for="fReg">জাতীয় বিশ্ববিদ্যালয়ের রেজিঃ নংঃ</label>
+                <input id="fReg" class="wide num" type="text" inputmode="numeric" />
+                <label class="lab gap-before" for="fSession">সেশনঃ</label>
                 <div class="sel-wrap narrow">
-                  <select id="fSession">
+                  <select id="fSession" class="num">
                     <option value="" selected></option>
                     <option>২০২১-২২</option>
                     <option>২০২২-২৩</option>
@@ -454,7 +482,7 @@
                     <option>২০২৫-২৬</option>
                     <option value="__custom">নিজে লিখুন…</option>
                   </select>
-                  <input id="fSessionCustom" class="custom-input" type="text" placeholder="সেশন লিখুন" />
+                  <input id="fSessionCustom" class="custom-input num" type="text" placeholder="সেশন লিখুন" />
                 </div>
               </div>
             </form>
@@ -472,19 +500,19 @@
               <div class="sig-block">
                 <div class="sig-head"><span class="sp"></span><span class="t">নিবেদক</span></div>
                 <div class="sig-row">
-                  <span class="lab">স্বাক্ষর</span><span class="colon">ঃ</span><span class="dots"></span>
+                  <span class="lab">স্বাক্ষরঃ</span><span class="dots"></span>
                 </div>
                 <div class="sig-row">
-                  <label class="lab" for="sName">নাম</label><span class="colon">ঃ</span>
+                  <label class="lab" for="sName">নামঃ</label>
                   <input id="sName" type="text" />
                 </div>
                 <div class="sig-row">
-                  <label class="lab" for="sMobile">মোবাইল নং</label><span class="colon">ঃ</span>
-                  <input id="sMobile" type="tel" inputmode="tel" />
+                  <label class="lab" for="sMobile">মোবাইল নংঃ</label>
+                  <input id="sMobile" class="num" type="tel" inputmode="tel" />
                 </div>
                 <div class="sig-row">
-                  <label class="lab" for="sDate">তারিখ</label><span class="colon">ঃ</span>
-                  <input id="sDate" type="text" inputmode="numeric" />
+                  <label class="lab" for="sDate">তারিখঃ</label>
+                  <input id="sDate" class="num" type="text" inputmode="numeric" />
                 </div>
               </div>
             </div>
@@ -494,13 +522,13 @@
           <div class="grp">
             <div class="rule"></div>
             <div class="sec-title">বিভাগের সুপারিশ</div>
-            <p class="rec-line1"><span class="dots" style="width:62mm"></span>রেজিঃ নং ধারী<span class="dots" style="width:35mm"></span>বর্ষে নিয়মিত ছাত্র/ছাত্রী।</p>
+            <p class="rec-line1"><span class="dots fill" id="recReg" style="width:62mm"></span>রেজিঃ নং ধারী<span class="dots fill" id="recYear" style="width:35mm"></span>বর্ষে নিয়মিত ছাত্র/ছাত্রী।</p>
             <p class="rec-line2">আবেদনকারী দরিদ্র তহবিল থেকে সাহায্য পাওয়ার যোগ্য।</p>
             <div class="rec-sign-row">
               <div class="seal-note">বিভাগের<span class="l2">সীল</span></div>
               <div class="dept-head">
                 <div>বিভাগীয় প্রধান</div>
-                <div class="dept-line"><span class="dots" style="width:47mm"></span>বিভাগ</div>
+                <div class="dept-line"><span class="dots fill" id="recDept" style="width:47mm"></span>বিভাগ</div>
                 <div>সরকারি বিএম কলেজ, বরিশাল।</div>
               </div>
             </div>
@@ -522,9 +550,9 @@
             <div class="rule"></div>
             <p class="receipt-line"><span class="dots" style="width:88mm"></span>টাকা গ্রহণ করলাম।</p>
             <div class="receipt-block">
-              <div><span class="rlab">ছাত্র/ছাত্রীর স্বাক্ষর</span> ঃ</div>
-              <div><span class="rlab">তারিখ</span> ঃ</div>
-              <div><span class="rlab">মোবাইল নম্বর</span> ঃ</div>
+              <div><span class="rlab">ছাত্র/ছাত্রীর স্বাক্ষরঃ</span></div>
+              <div><span class="rlab">তারিখঃ</span></div>
+              <div><span class="rlab">মোবাইল নম্বরঃ</span></div>
             </div>
           </div>
 
@@ -549,6 +577,21 @@
         window.addEventListener('resize', fit);
         window.addEventListener('load', fit);
         fit();
+
+        /* Auto-convert English digits to Bengali digits in the number fields,
+           so mobile / roll / registration / date always print in Bengali digits */
+        var BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        function toBn(str) {
+          return String(str).replace(/[0-9]/g, function (d) { return BN_DIGITS[+d]; });
+        }
+        ['fMobile', 'fRoll', 'fReg', 'sMobile', 'sDate', 'fSessionCustom'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', function () {
+            var v = toBn(el.value);
+            if (v !== el.value) el.value = v;
+          });
+        });
 
         /* Applicant block mirrors the name & mobile above until edited by hand */
         function mirror(fromId, toId) {
@@ -577,8 +620,44 @@
           });
         });
 
+        /* Recommendation line mirrors the registration no, year and department filled above */
+        function fieldVal(selId, customId) {
+          var sel = document.getElementById(selId);
+          if (!sel) return '';
+          if (sel.value === '__custom') {
+            var box = document.getElementById(customId);
+            return box ? box.value.trim() : '';
+          }
+          return sel.value;
+        }
+        function syncRec() {
+          document.getElementById('recReg').textContent = document.getElementById('fReg').value;
+          document.getElementById('recYear').textContent = fieldVal('fYear', 'fYearCustom').replace(/\s*বর্ষ$/, '');
+          document.getElementById('recDept').textContent = fieldVal('fDept', 'fDeptCustom');
+        }
+        ['fReg', 'fYear', 'fYearCustom', 'fDept', 'fDeptCustom'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', syncRec);
+          el.addEventListener('change', syncRec);
+        });
+
+        /* Print / PDF file name: আবেদনকারীর নাম - BM College দরিদ্র তহবিল আবেদন - হাসান - প্রিন্টের তারিখ ও সময় */
+        var origTitle = document.title;
+        function setPrintTitle() {
+          var nameEl = document.getElementById('fName');
+          var name = (nameEl && nameEl.value.trim()) || 'আবেদনকারী';
+          var d = new Date();
+          function p(n) { return (n < 10 ? '0' : '') + n; }
+          var stamp = toBn(p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p(d.getHours()) + '-' + p(d.getMinutes()));
+          document.title = name + ' - BM College দরিদ্র তহবিল আবেদন - হাসান - ' + stamp;
+        }
+        window.addEventListener('beforeprint', setPrintTitle);
+        window.addEventListener('afterprint', function () { document.title = origTitle; });
+
         /* Print button */
         document.getElementById('printBtn').addEventListener('click', function () {
+          setPrintTitle();
           window.print();
         });
 
@@ -618,6 +697,7 @@
             sel.value = '';
             sel.parentNode.classList.remove('custom-on');
           });
+          syncRec();
           clearBtn.classList.remove('confirming');
           clearBtn.textContent = 'সব মুছুন';
           var first = document.getElementById('fName');
